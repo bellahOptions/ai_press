@@ -60,6 +60,16 @@ class Quotation extends Model
         return $this->hasOne(JobOrder::class);
     }
 
+    public function approvals(): \Illuminate\Database\Eloquent\Relations\MorphMany
+    {
+        return $this->morphMany(Approval::class, 'approvable')->latest();
+    }
+
+    public function activities(): \Illuminate\Database\Eloquent\Relations\MorphMany
+    {
+        return $this->morphMany(ActivityLog::class, 'subject')->latest();
+    }
+
     public function recalculate(): void
     {
         $subtotal = $this->items()->sum('total_kobo');
@@ -88,6 +98,12 @@ class Quotation extends Model
             'client_id'      => $this->client_id,
             'created_by'     => $createdBy,
             'status'         => 'pending_advance',
+        ]);
+
+        ProductionTicket::create([
+            'job_order_id'     => $job->id,
+            'current_stage'    => 'design',
+            'stage_started_at' => now(),
         ]);
 
         $this->update(['status' => 'accepted', 'accepted_at' => now()]);

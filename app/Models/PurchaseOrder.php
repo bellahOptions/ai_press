@@ -48,4 +48,14 @@ class PurchaseOrder extends Model
     {
         return $this->hasMany(StockMovement::class);
     }
+
+    public function approvals(): \Illuminate\Database\Eloquent\Relations\MorphMany
+    {
+        return $this->morphMany(Approval::class, 'approvable')->latest();
+    }
+
+    public function activities(): \Illuminate\Database\Eloquent\Relations\MorphMany
+    {
+        return $this->morphMany(ActivityLog::class, 'subject')->latest();
+    }
 }

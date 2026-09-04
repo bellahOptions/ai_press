@@ -70,4 +70,9 @@ public function getFullNameAttribute()
 {
     return $this->firstName . ' ' . $this->lastName;
 }
+
+public function staffProfile(): \Illuminate\Database\Eloquent\Relations\HasOne
+{
+    return $this->hasOne(StaffProfile::class);
+}
 }

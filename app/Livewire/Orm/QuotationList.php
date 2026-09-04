@@ -44,7 +44,9 @@ class QuotationList extends Component
             return;
         }
 
-        $quotation->convertToJobOrder(auth()->id());
+        $job = $quotation->convertToJobOrder(auth()->id());
+
+        \App\Support\Activity::log($quotation, 'converted', 'Converted to job order ' . $job->job_number);
 
         session()->flash('success', 'Job order created successfully.');
         $this->redirect(route('ops.jobs.index'), navigate: true);
@@ -58,6 +60,8 @@ class QuotationList extends Component
             session()->flash('error', 'Cannot delete a quotation that has an associated job order.');
             return;
         }
+
+        \App\Support\Activity::log($quotation, 'deleted', 'Quotation ' . $quotation->ref_number . ' deleted');
 
         $quotation->delete();
         session()->flash('success', 'Quotation deleted.');

@@ -93,6 +93,16 @@ class JobOrder extends Model
         return $this->hasMany(Expense::class);
     }
 
+    public function tasks(): \Illuminate\Database\Eloquent\Relations\MorphMany
+    {
+        return $this->morphMany(Task::class, 'taskable')->latest();
+    }
+
+    public function activities(): \Illuminate\Database\Eloquent\Relations\MorphMany
+    {
+        return $this->morphMany(ActivityLog::class, 'subject')->latest();
+    }
+
     // Total material cost in kobo
     public function getMaterialCostKoboAttribute(): int
     {
@@ -142,18 +152,25 @@ class JobOrder extends Model
 
         $this->update(['status' => $stage]);
 
-        $ticket = $this->productionTicket;
-        if ($ticket) {
-            $ticket->update(['current_stage' => $stage, 'stage_started_at' => now()]);
-        }
+        $ticket = $this->productionTicket ?? $this->productionTicket()->create([
+            'current_stage'    => $stage,
+            'stage_started_at' => now(),
+        ]);
+        $ticket->update(['current_stage' => $stage, 'stage_started_at' => now()]);
 
         ProductionLog::create([
-            'production_ticket_id' => $ticket?->id ?? 0,
+            'production_ticket_id' => $ticket->id,
             'job_order_id'         => $this->id,
             'staff_id'             => $staffId,
             'from_stage'           => $from,
             'to_stage'             => $stage,
             'notes'                => $notes,
+        ]);
+
+        \App\Support\Activity::log($this, 'status_changed', 'Stage changed from ' . ucwords(str_replace('_', ' ', $from)) . ' to ' . ucwords(str_replace('_', ' ', $stage)), [
+            'from' => $from,
+            'to'   => $stage,
+            'notes' => $notes,
         ]);
     }
 }

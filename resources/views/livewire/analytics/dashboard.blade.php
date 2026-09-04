@@ -1,15 +1,15 @@
 <div class="space-y-6">
 
     {{-- Period selector --}}
-    <div class="flex items-center justify-between">
+    <div class="page-header mb-0">
         <div>
-            <h2 class="text-xl font-extrabold text-gray-900">Operations Overview</h2>
-            <p class="text-sm text-gray-500 mt-0.5">Real-time snapshot of your print shop</p>
+            <h2 class="page-title">Operations Overview</h2>
+            <p class="page-subtitle">Real-time snapshot of your print shop</p>
         </div>
-        <div class="flex gap-1 bg-gray-100 rounded-xl p-1">
+        <div class="flex gap-1 bg-zinc-100 rounded-lg p-1">
             @foreach(['week' => 'This Week', 'month' => 'This Month', 'year' => 'This Year'] as $val => $label)
             <button wire:click="$set('period', '{{ $val }}')"
-                    class="px-4 py-1.5 text-sm font-semibold rounded-lg transition-all {{ $period === $val ? 'bg-white shadow text-gray-900' : 'text-gray-500 hover:text-gray-700' }}">
+                    class="px-4 py-1.5 text-sm font-medium rounded-md transition-all {{ $period === $val ? 'bg-white shadow-sm text-zinc-900' : 'text-zinc-500 hover:text-zinc-700' }}">
                 {{ $label }}
             </button>
             @endforeach
@@ -19,34 +19,34 @@
     {{-- KPI Cards --}}
     @php $kpi = $this->kpiCards; @endphp
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
-            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Revenue</p>
-            <p class="text-xl font-extrabold text-green-600">₦{{ number_format($kpi['totalRevenueKobo'] / 100, 0) }}</p>
-            <p class="text-xs text-gray-400 mt-1">{{ ucfirst($period) }}</p>
+        <div class="card p-4">
+            <p class="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Revenue</p>
+            <p class="text-xl font-bold text-emerald-600">₦{{ number_format($kpi['totalRevenueKobo'] / 100, 0) }}</p>
+            <p class="text-xs text-zinc-400 mt-1">{{ ucfirst($period) }}</p>
         </div>
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
-            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Open Jobs</p>
-            <p class="text-xl font-extrabold text-blue-600">{{ $kpi['openJobsCount'] }}</p>
+        <div class="card p-4">
+            <p class="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Open Jobs</p>
+            <p class="text-xl font-bold text-blue-600">{{ $kpi['openJobsCount'] }}</p>
             <a href="{{ route('ops.jobs.index') }}" class="text-xs text-blue-500 mt-1 block hover:underline">View all →</a>
         </div>
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
-            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Overdue Invoices</p>
-            <p class="text-xl font-extrabold {{ $kpi['overdueInvoicesCount'] > 0 ? 'text-red-600' : 'text-gray-400' }}">{{ $kpi['overdueInvoicesCount'] }}</p>
+        <div class="card p-4">
+            <p class="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Overdue Invoices</p>
+            <p class="text-xl font-bold {{ $kpi['overdueInvoicesCount'] > 0 ? 'text-red-600' : 'text-zinc-400' }}">{{ $kpi['overdueInvoicesCount'] }}</p>
             <a href="{{ route('ops.invoices.index') }}" class="text-xs text-red-500 mt-1 block hover:underline">View all →</a>
         </div>
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
-            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Low Stock</p>
-            <p class="text-xl font-extrabold {{ $kpi['lowStockCount'] > 0 ? 'text-amber-600' : 'text-gray-400' }}">{{ $kpi['lowStockCount'] }}</p>
+        <div class="card p-4">
+            <p class="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Low Stock</p>
+            <p class="text-xl font-bold {{ $kpi['lowStockCount'] > 0 ? 'text-amber-600' : 'text-zinc-400' }}">{{ $kpi['lowStockCount'] }}</p>
             <a href="{{ route('ops.inventory.index') }}" class="text-xs text-amber-500 mt-1 block hover:underline">Fix now →</a>
         </div>
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
-            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">New Leads</p>
-            <p class="text-xl font-extrabold text-purple-600">{{ $kpi['newLeadsCount'] }}</p>
+        <div class="card p-4">
+            <p class="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">New Leads</p>
+            <p class="text-xl font-bold text-purple-600">{{ $kpi['newLeadsCount'] }}</p>
             <a href="{{ route('ops.leads.index') }}" class="text-xs text-purple-500 mt-1 block hover:underline">View all →</a>
         </div>
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4">
-            <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Pending Dispatch</p>
-            <p class="text-xl font-extrabold text-teal-600">{{ $kpi['pendingDispatchCount'] }}</p>
+        <div class="card p-4">
+            <p class="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Pending Dispatch</p>
+            <p class="text-xl font-bold text-teal-600">{{ $kpi['pendingDispatchCount'] }}</p>
             <a href="{{ route('ops.dispatch.index') }}" class="text-xs text-teal-500 mt-1 block hover:underline">Schedule →</a>
         </div>
     </div>
@@ -55,14 +55,14 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
         {{-- Revenue area chart --}}
-        <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-            <h3 class="text-sm font-bold text-gray-900 mb-4">Revenue Trend</h3>
+        <div class="lg:col-span-2 card p-5">
+            <h3 class="text-sm font-semibold text-zinc-900 mb-4">Revenue Trend</h3>
             <div id="revenue-chart" wire:ignore></div>
         </div>
 
         {{-- Pipeline funnel --}}
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-            <h3 class="text-sm font-bold text-gray-900 mb-4">Production Pipeline</h3>
+        <div class="card p-5">
+            <h3 class="text-sm font-semibold text-zinc-900 mb-4">Production Pipeline</h3>
             <div id="pipeline-chart" wire:ignore></div>
         </div>
     </div>
@@ -70,25 +70,25 @@
     {{-- Revenue vs Expenses + Top Clients --}}
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-        <div class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-            <h3 class="text-sm font-bold text-gray-900 mb-4">Revenue vs Expenses (6 months)</h3>
+        <div class="lg:col-span-2 card p-5">
+            <h3 class="text-sm font-semibold text-zinc-900 mb-4">Revenue vs Expenses (6 months)</h3>
             <div id="revexp-chart" wire:ignore></div>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-            <h3 class="text-sm font-bold text-gray-900 mb-4">Top 5 Clients</h3>
+        <div class="card p-5">
+            <h3 class="text-sm font-semibold text-zinc-900 mb-4">Top 5 Clients</h3>
             <div class="space-y-3">
                 @foreach($this->topClients as $i => $client)
                 <div class="flex items-center gap-3">
-                    <span class="w-6 h-6 rounded-full bg-red-100 text-red-700 text-xs font-bold flex items-center justify-center flex-shrink-0">{{ $i + 1 }}</span>
+                    <span class="w-6 h-6 rounded-full bg-zinc-100 text-zinc-600 text-xs font-semibold flex items-center justify-center flex-shrink-0">{{ $i + 1 }}</span>
                     <div class="flex-1 min-w-0">
-                        <p class="text-sm font-semibold text-gray-900 truncate">{{ $client->name }}</p>
-                        <p class="text-xs text-gray-500">₦{{ number_format(($client->total_kobo ?? 0) / 100, 0) }}</p>
+                        <p class="text-sm font-semibold text-zinc-900 truncate">{{ $client->name }}</p>
+                        <p class="text-xs text-zinc-500">₦{{ number_format(($client->total_kobo ?? 0) / 100, 0) }}</p>
                     </div>
                 </div>
                 @endforeach
                 @if($this->topClients->isEmpty())
-                <p class="text-sm text-gray-400 text-center py-4">No paid invoices yet</p>
+                <p class="text-sm text-zinc-400 text-center py-4">No paid invoices yet</p>
                 @endif
             </div>
         </div>

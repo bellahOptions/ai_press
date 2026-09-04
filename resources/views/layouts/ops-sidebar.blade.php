@@ -1,18 +1,18 @@
-<div class="flex flex-col h-full overflow-y-auto">
+<div class="flex flex-col h-full overflow-y-auto bg-white">
     {{-- Logo --}}
-    <div class="flex items-center gap-2.5 px-4 py-5 border-b border-gray-800 flex-shrink-0">
-        <div class="w-8 h-8 bg-gradient-to-br from-red-600 to-red-800 rounded-lg flex items-center justify-center flex-shrink-0">
+    <div class="flex items-center gap-2.5 px-4 py-4 border-b border-zinc-200 flex-shrink-0">
+        <div class="w-7 h-7 bg-zinc-900 rounded-md flex items-center justify-center flex-shrink-0">
             <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
             </svg>
         </div>
         <div>
-            <p class="text-white font-bold text-sm leading-tight">Alet Ops</p>
-            <p class="text-gray-500 text-xs">Operations System</p>
+            <p class="text-zinc-900 font-semibold text-sm leading-tight">Alet Ops</p>
+            <p class="text-zinc-400 text-xs">Operations System</p>
         </div>
     </div>
 
-    <nav class="flex-1 px-3 pb-6">
+    <nav class="flex-1 px-2.5 pb-6">
         <p class="sidebar-section">Overview</p>
         <a href="{{ route('ops.dashboard') }}" class="sidebar-link {{ request()->routeIs('ops.dashboard') ? 'active' : '' }}">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
@@ -29,7 +29,7 @@
             Leads
         </a>
 
-        <p class="sidebar-section">Sales</p>
+        <p class="sidebar-section">Sales (ORM)</p>
         <a href="{{ route('ops.quotations.index') }}" class="sidebar-link {{ request()->routeIs('ops.quotations.*') ? 'active' : '' }}">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             Quotations
@@ -55,7 +55,7 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
             Materials
             @if($lowStock > 0)
-            <span class="ml-auto bg-amber-500 text-white text-xs font-bold px-1.5 py-0.5 rounded-full">{{ $lowStock }}</span>
+            <span class="ml-auto badge badge-pending">{{ $lowStock }}</span>
             @endif
         </a>
         <a href="{{ route('ops.suppliers.index') }}" class="sidebar-link {{ request()->routeIs('ops.suppliers.*') ? 'active' : '' }}">
@@ -81,6 +81,36 @@
             Payroll
         </a>
 
+        <p class="sidebar-section">Workflow</p>
+        <a href="{{ route('ops.tasks.index') }}" class="sidebar-link {{ request()->routeIs('ops.tasks.*') ? 'active' : '' }}">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 12l2 2 4-4"/></svg>
+            Tasks
+            @php $myTaskCount = \App\Models\Task::where('assigned_to', auth()->id())->whereIn('status', ['pending','in_progress'])->count(); @endphp
+            @if($myTaskCount > 0)
+            <span class="ml-auto badge badge-info">{{ $myTaskCount }}</span>
+            @endif
+        </a>
+        @php
+            $canApprove = auth()->user()->can('quotations.approve') || auth()->user()->can('purchase_orders.approve') || auth()->user()->can('expenses.approve');
+        @endphp
+        @if($canApprove)
+        <a href="{{ route('ops.approvals.index') }}" class="sidebar-link {{ request()->routeIs('ops.approvals.*') ? 'active' : '' }}">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Approvals
+            @php
+                $myPermissions = auth()->user()->getAllPermissions()->pluck('name')->toArray();
+                $pendingApprovals = \App\Models\Approval::where('status', 'pending')->whereIn('permission', $myPermissions)->count();
+            @endphp
+            @if($pendingApprovals > 0)
+            <span class="ml-auto badge badge-pending">{{ $pendingApprovals }}</span>
+            @endif
+        </a>
+        @endif
+        <a href="{{ route('ops.activity.index') }}" class="sidebar-link {{ request()->routeIs('ops.activity.*') ? 'active' : '' }}">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Activity Log
+        </a>
+
         @can('staff.view')
         <p class="sidebar-section">Admin</p>
         <a href="{{ route('ops.staff.index') }}" class="sidebar-link {{ request()->routeIs('ops.staff.*') ? 'active' : '' }}">
@@ -95,7 +125,7 @@
     </nav>
 
     {{-- Back to main site --}}
-    <div class="p-3 border-t border-gray-800 flex-shrink-0">
+    <div class="p-2.5 border-t border-zinc-200 flex-shrink-0">
         <a href="{{ route('landingPage') }}" class="sidebar-link text-xs">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             Main Website

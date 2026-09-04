@@ -35,10 +35,10 @@ class Dashboard extends Component
     {
         $format = $this->period === 'year' ? '%b %Y' : '%d %b';
 
-        $rows = Payment::selectRaw("DATE_FORMAT(paid_at, '{$format}') as label, SUM(amount_kobo)/100 as value, paid_at")
+        $rows = Payment::selectRaw("DATE_FORMAT(paid_at, '{$format}') as label, SUM(amount_kobo)/100 as value, MIN(paid_at) as first_paid_at")
             ->whereBetween('paid_at', [$this->startDate(), now()])
             ->groupBy('label', DB::raw("DATE_FORMAT(paid_at, '{$format}')"))
-            ->orderBy('paid_at')
+            ->orderBy('first_paid_at')
             ->get();
 
         return [

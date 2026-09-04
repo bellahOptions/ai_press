@@ -8,13 +8,6 @@ use App\Http\Controllers\WaitlistController;
 use App\Http\Controllers\OpsController;
 use App\Http\Controllers\SeoController;
 use Illuminate\Support\Facades\Route;
-//Admin routes 
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\UserController;
-use App\Http\Controllers\Admin\ServiceController;
-use App\Http\Controllers\Admin\BlogController;
-use App\Http\Controllers\Admin\CouponController;
-use App\Http\Controllers\Admin\RoleController;
 
 Route::get('/', [PageController::class, 'index'])->name('landingPage');
 Route::get('/blog', [PageController::class, 'openBlog'])->name('blog');
@@ -56,23 +49,30 @@ Route::prefix('ops')->name('ops.')->middleware(['auth', 'verified'])->group(func
     // CRM
     Route::get('/clients', [OpsController::class, 'clients'])->name('clients.index');
     Route::get('/clients/create', [OpsController::class, 'clientCreate'])->name('clients.create');
+    Route::get('/clients/{id}', [OpsController::class, 'clientEdit'])->name('clients.show');
     Route::get('/clients/{id}/edit', [OpsController::class, 'clientEdit'])->name('clients.edit');
     Route::get('/leads', [OpsController::class, 'leads'])->name('leads.index');
 
     // ORM — Quotations & Job Orders
     Route::get('/quotations', [OpsController::class, 'quotations'])->name('quotations.index');
+    Route::get('/quotations/{id}', [OpsController::class, 'quotationShow'])->name('quotations.show');
     Route::get('/jobs', [OpsController::class, 'jobs'])->name('jobs.index');
+    Route::get('/jobs/create', [OpsController::class, 'jobCreate'])->name('jobs.create');
     Route::get('/jobs/{id}', [OpsController::class, 'jobShow'])->name('jobs.show');
     Route::get('/production', [OpsController::class, 'production'])->name('production.index');
 
     // Dispatch
     Route::get('/dispatch', [OpsController::class, 'dispatch'])->name('dispatch.index');
+    Route::get('/dispatch/create', [OpsController::class, 'dispatchCreate'])->name('dispatch.create');
 
     // ERM — Inventory
     Route::get('/inventory', [OpsController::class, 'inventory'])->name('inventory.index');
     Route::get('/inventory/create', [OpsController::class, 'inventoryCreate'])->name('inventory.create');
     Route::get('/inventory/{id}/adjust', [OpsController::class, 'stockAdjust'])->name('inventory.adjust');
+    Route::get('/inventory/{id}/edit', [OpsController::class, 'inventoryEdit'])->name('inventory.edit');
     Route::get('/suppliers', [OpsController::class, 'suppliers'])->name('suppliers.index');
+    Route::get('/suppliers/create', [OpsController::class, 'supplierCreate'])->name('suppliers.create');
+    Route::get('/suppliers/{id}/edit', [OpsController::class, 'supplierEdit'])->name('suppliers.edit');
     Route::get('/purchase-orders', [OpsController::class, 'purchaseOrders'])->name('purchase-orders.index');
 
     // Finance
@@ -82,11 +82,21 @@ Route::prefix('ops')->name('ops.')->middleware(['auth', 'verified'])->group(func
     Route::get('/invoices/{id}/pdf', [OpsController::class, 'invoicePdf'])->name('invoices.pdf');
     Route::get('/invoices/{id}/payment', [OpsController::class, 'recordPayment'])->name('invoices.payment');
     Route::get('/expenses', [OpsController::class, 'expenses'])->name('expenses.index');
+    Route::get('/expenses/create', [OpsController::class, 'expenseCreate'])->name('expenses.create');
+    Route::get('/expenses/{id}/edit', [OpsController::class, 'expenseEdit'])->name('expenses.edit');
     Route::get('/payroll', [OpsController::class, 'payroll'])->name('payroll.index');
+    Route::get('/payroll/create', [OpsController::class, 'payrollCreate'])->name('payroll.create');
 
     // Admin
     Route::get('/staff', [OpsController::class, 'staff'])->name('staff.index');
+    Route::get('/staff/create', [OpsController::class, 'staffCreate'])->name('staff.create');
+    Route::get('/staff/{id}/edit', [OpsController::class, 'staffEdit'])->name('staff.edit');
     Route::get('/reports', [OpsController::class, 'reports'])->name('reports.index');
+
+    // Workflow
+    Route::get('/tasks', [OpsController::class, 'tasks'])->name('tasks.index');
+    Route::get('/approvals', [OpsController::class, 'approvals'])->name('approvals.index');
+    Route::get('/activity', [OpsController::class, 'activity'])->name('activity.index');
 });
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -96,41 +106,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-//Admin
-// Admin Routes
-Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
-    
-    // Dashboard
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    
-    // Users
-    Route::resource('users', UserController::class);
-    
-    /* Jobs
-    Route::resource('jobs', JobController::class);
-    Route::put('jobs/{job}/status', [JobController::class, 'updateStatus'])->name('jobs.status');
-    */
-    // Services & Pricing
-    Route::resource('services', ServiceController::class);
-    Route::put('services/{service}/update-price', [ServiceController::class, 'updatePrice'])->name('services.update-price');
-    
-    // Blog
-    Route::resource('blog', BlogController::class);
-    
-    // Coupons
-    Route::resource('coupons', CouponController::class);
-    
-    // Roles & Permissions (Super Admin only)
-    Route::middleware(['role:Super Admin'])->group(function () {
-        Route::resource('roles', RoleController::class);
-        Route::get('settings', function () {
-            return view('admin.settings');
-        })->name('settings');
-    });
-    
-    // Profile
-    Route::get('/profile', function () {
-        return view('admin.profile');
-    })->name('profile');
+// Legacy /admin panel (Users/Services/Blog/Coupons/Roles) was never built out —
+// controllers were empty scaffolds with no views. Staff, roles, and reports are
+// now managed under /ops instead, so every /admin/* request redirects there.
+Route::prefix('admin')->middleware(['auth', 'verified'])->group(function () {
+    Route::any('{any?}', fn () => redirect()->route('ops.dashboard'))->where('any', '.*');
 });
 require __DIR__.'/auth.php';

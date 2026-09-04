@@ -36,4 +36,14 @@ class Expense extends Model
     {
         return '₦' . number_format($this->amount_kobo / 100, 2);
     }
+
+    public function approvals(): \Illuminate\Database\Eloquent\Relations\MorphMany
+    {
+        return $this->morphMany(Approval::class, 'approvable')->latest();
+    }
+
+    public function activities(): \Illuminate\Database\Eloquent\Relations\MorphMany
+    {
+        return $this->morphMany(ActivityLog::class, 'subject')->latest();
+    }
 }
