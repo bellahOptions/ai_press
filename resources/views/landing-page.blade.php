@@ -480,7 +480,7 @@
             <div class="bg-gray-900 rounded-2xl p-8 text-white relative overflow-hidden group hover:shadow-2xl transition-shadow duration-300">
                 <div class="absolute top-0 right-0 w-32 h-32 bg-red-600/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
                 <div class="relative z-10">
-                    <div class="inline-block bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-5">Main Entity</div>
+                    <div class="inline-block bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-5">Printing Press</div>
                     <h3 class="text-xl font-bold text-white mb-2">Alet Inspirationz Prints Limited</h3>
                     <p class="text-xs text-gray-400 mb-4">RC: 1878085</p>
                     <p class="text-gray-300 text-sm leading-relaxed mb-5">
@@ -501,24 +501,24 @@
                     <p class="text-blue-100 text-sm leading-relaxed mb-5">
                         Digital marketing, web design, social media strategy, and creative content production for businesses across Nigeria and beyond.
                     </p>
-                    <span class="inline-flex items-center gap-1.5 text-blue-300 text-sm font-semibold">
-                        Coming soon <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    </span>
+                    <a href="https://www.aidigitalagency.com.ng" class="inline-flex items-center gap-1.5 text-blue-300 text-sm font-semibold">
+                        Visit AI Digital Agency <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </a>
                 </div>
             </div>
 
             <div class="bg-gradient-to-br from-emerald-900 to-emerald-800 rounded-2xl p-8 text-white relative overflow-hidden group hover:shadow-2xl transition-shadow duration-300">
                 <div class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
                 <div class="relative z-10">
-                    <div class="inline-block bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-5">E-Commerce</div>
+                    <div class="inline-block bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-5">Custom Print Solutions</div>
                     <h3 class="text-xl font-bold text-white mb-2">Printbuka.com</h3>
                     <p class="text-xs text-emerald-300 mb-4">RC: 1905426</p>
                     <p class="text-emerald-100 text-sm leading-relaxed mb-5">
                         Online print ordering platform — bringing Alet's quality printing to customers nationwide through a simple, self-service digital storefront.
                     </p>
-                    <span class="inline-flex items-center gap-1.5 text-emerald-300 text-sm font-semibold">
-                        Coming soon <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    </span>
+                    <a href="https://www.printbuka.com.ng" class="inline-flex items-center gap-1.5 text-emerald-300 text-sm font-semibold">
+                        Visit Printbuka <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </a>
                 </div>
             </div>
 
@@ -544,7 +544,7 @@
                 $topFaqs = [
                     [
                         'q' => 'How do I get a quote for my print job?',
-                        'a' => 'Visit our Get a Quote page, fill in the project details form, and we respond within 24 business hours with a detailed estimate. You can also email info@aletinspirationz.com directly.',
+                        'a' => 'Visit our Get a Quote page, fill in the project details form, and we respond within 24 business hours with a detailed estimate. You can also email aletinspirationz@gmail.com directly.',
                     ],
                     [
                         'q' => 'How long does a print job typically take?',
@@ -624,10 +624,10 @@
         </div>
         <p class="text-gray-400 text-sm">
             Call us:
-            <a href="tel:+2348000000000" class="text-white hover:text-red-300 font-medium transition-colors">+234 800 000 0000</a>
+            <a href="tel:+2348033529330" class="text-white hover:text-red-300 font-medium transition-colors">+234 803 352 9330</a>
             &nbsp;&bull;&nbsp;
             Email:
-            <a href="mailto:info@aletinspirationz.com" class="text-white hover:text-red-300 font-medium transition-colors">info@aletinspirationz.com</a>
+            <a href="mailto:aletinspirationz@gmail.com" class="text-white hover:text-red-300 font-medium transition-colors">aletinspirationz@gmail.com</a>
         </p>
     </div>
 </section>
